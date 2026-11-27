@@ -1,0 +1,223 @@
+/* Citations, sources, and the "How this was answered" panel. */
+
+.cite-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  margin: 0 1px;
+  vertical-align: 1px;
+  border: 1px solid color-mix(in srgb, var(--nexus-cyan) 45%, transparent);
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--nexus-cyan) 12%, transparent);
+  color: var(--nexus-cyan);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.cite-chip:hover {
+  background: color-mix(in srgb, var(--nexus-cyan) 24%, transparent);
+}
+
+.trust-block {
+  margin-top: 8px;
+  max-width: 100%;
+}
+
+.trust-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px 4px 6px;
+  border: 1px solid var(--nexus-border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--nexus-text-muted);
+  font-size: 0.74rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.trust-toggle:hover {
+  border-color: var(--nexus-violet);
+  color: var(--nexus-text);
+}
+
+.trust-meta {
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.trust-chevron {
+  font-size: 0.7rem;
+  transition: transform 0.15s ease;
+}
+
+.trust-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* ----- Sources ----- */
+.source-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+}
+
+.source-card {
+  padding: 8px 10px;
+  border: 1px solid var(--nexus-border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.source-card.highlight {
+  border-color: var(--nexus-cyan);
+  background: color-mix(in srgb, var(--nexus-cyan) 7%, transparent);
+}
+
+.source-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 0.78rem;
+}
+
+.source-n {
+  flex-shrink: 0;
+  min-width: 18px;
+  height: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--nexus-cyan) 16%, transparent);
+  color: var(--nexus-cyan);
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.source-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--nexus-text);
+}
+
+.source-page {
+  flex-shrink: 0;
+  color: var(--nexus-text-muted);
+}
+
+.source-snippet {
+  margin: 6px 0 0;
+  color: var(--nexus-text-muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ----- Trace ----- */
+.trace-panel {
+  margin-top: 8px;
+  padding: 10px 12px;
+  border: 1px solid var(--nexus-border);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  font-size: 0.78rem;
+}
+
+.trace-route {
+  margin: 0 0 10px;
+  color: var(--nexus-text-muted);
+  line-height: 1.5;
+}
+
+.trace-route strong {
+  color: var(--nexus-text);
+  font-weight: 600;
+}
+
+.trace-steps {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+}
+
+.trace-step-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--nexus-text);
+}
+
+.trace-ms {
+  color: var(--nexus-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.trace-bar {
+  height: 4px;
+  margin-top: 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.trace-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--nexus-gradient);
+}
+
+.trace-detail {
+  margin-top: 4px;
+  color: var(--nexus-text-muted);
+}
+
+.trace-foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin: 12px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--nexus-border);
+  color: var(--nexus-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ----- Error inside a message ----- */
+.message-error {
+  margin-top: 6px;
+  padding: 9px 12px;
+  border: 1px solid rgba(248, 113, 113, 0.3);
+  border-radius: 10px;
+  background: rgba(248, 113, 113, 0.08);
+  color: #fca5a5;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+  .trust-block {
+    max-width: 100%;
+  }
+
+  .trace-panel {
+    padding: 10px;
+  }
+}
